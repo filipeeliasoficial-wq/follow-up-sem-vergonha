@@ -9,5 +9,9 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    { "source": "/estetica", "destination": "/estetica.html" },
+    { "source": "/estetica/", "destination": "/estetica.html" }
   ]
 }
