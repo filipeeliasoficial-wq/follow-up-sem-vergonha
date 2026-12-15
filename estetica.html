@@ -315,12 +315,21 @@ a.eh-cta:hover{filter:brightness(1.05)}
 a.eh-cta:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 .eh-micro{display:flex;justify-content:center;gap:8px;font:600 12.5px/1.3 'Inter',system-ui,sans-serif;color:#a9a9a9}
 .eh-micro i{font-style:normal;color:#5c5c5c}
-.eh-chat-top{display:flex;align-items:center;gap:8px;color:#e9edef;font:600 13.5px/1 'Inter',system-ui,sans-serif}
-.eh-chat-top small{margin-left:auto;font:500 11px/1 'Inter',system-ui,sans-serif;color:#8696a0}
-.eh-av{width:24px;height:24px;border-radius:999px;background:#2a3942;color:#aebac1;display:flex;align-items:center;justify-content:center;font:700 11px/1 'Inter',system-ui,sans-serif}
-.eh-b{align-self:flex-start;max-width:88%;box-sizing:border-box;padding:8px 11px 6px;background:#202c33;color:#e9edef;border-radius:4px 12px 12px 12px;font:500 15px/1.35 'Inter',system-ui,sans-serif}
-.eh-b time{display:block;text-align:right;margin-top:3px;font:500 10.5px/1 'Inter',system-ui,sans-serif;color:#8696a0}
-.eh-ok{align-self:flex-end;display:inline-flex;align-items:center;gap:7px;margin-top:2px;padding:7px 12px;border-radius:999px;background:rgba(240,190,60,.14);color:#f0be3c;font:800 12.5px/1 'Inter',system-ui,sans-serif}
+.eh-chat-top{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#1f2c33;color:#e9edef;font:600 13px/1 'Inter',system-ui,sans-serif}
+.eh-chat-top small{margin-left:auto;padding:4px 9px;border-radius:999px;background:rgba(240,190,60,.13);color:#f0be3c;font:700 9.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.eh-av{flex:none;width:22px;height:22px;border-radius:999px;background:#2a3942;color:#aebac1;display:flex;align-items:center;justify-content:center;font:700 10.5px/1 'Inter',system-ui,sans-serif}
+.eh-chat-body{display:flex;flex-direction:column;gap:3px;padding:8px 10px 10px}
+.eh-b{display:flex;align-items:flex-end;gap:8px;max-width:92%;box-sizing:border-box;padding:3px 8px 3px;color:#e9edef;border-radius:8px;font:500 13px/1.2 'Inter',system-ui,sans-serif}
+.eh-b time{flex:none;display:inline-flex;align-items:center;gap:3px;font:500 9px/1 'Inter',system-ui,sans-serif;color:#8696a0;white-space:nowrap}
+.eh-in{align-self:flex-start;background:#202c33;border-top-left-radius:2px}
+.eh-out{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
+.eh-out time{color:rgba(233,237,239,.66)}
+.eh-cold{opacity:.8}
+.eh-sep{display:flex;align-items:center;gap:8px;margin:5px 0 3px}
+.eh-sep::before,.eh-sep::after{content:"";flex:1;height:1px;background:rgba(240,190,60,.28)}
+.eh-sep span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(240,190,60,.13);color:#f0be3c;font:700 10.5px/1 'Inter',system-ui,sans-serif;white-space:nowrap}
+.eh-ok{align-self:center;display:inline-flex;align-items:center;gap:7px;margin-top:5px;padding:6px 14px;border-radius:9px;background:linear-gradient(180deg,#f5c943,#ebb52c);color:#0d0d0d;font:800 13.5px/1.1 'Inter',system-ui,sans-serif;letter-spacing:.01em}
+@media (min-width:900px) and (max-width:1100px){.eh-b{font-size:12px;max-width:98%}.eh-b time{display:none}}
 @media (max-width:640px) and (max-height:720px){
 .eh{gap:12px}
 .eh-copy{gap:10px}
@@ -345,7 +354,7 @@ a.eh-cta{min-height:50px}
 .eh-hl span{font-size:15.5px}
 .eh-auth{font-size:15px}
 .eh-auth img{width:48px;height:48px}
-.eh-chat{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px;background:#0b141a;border-radius:16px}
+.eh-chat{display:block;overflow:hidden;background:#0b141a;border:1px solid #1d2a31;border-radius:16px}
 .eh-offer{padding:22px 24px 16px;gap:16px}
 .eh-price{font-size:52px}
 .eh-inst{font-size:15.5px}
@@ -516,10 +525,18 @@ src="https://www.facebook.com/tr?id=846085805228019&ev=PageView&noscript=1"/></n
 </div>
 <div class="eh-side">
 <div class="eh-chat" aria-hidden="true">
-<div class="eh-chat-top"><span class="eh-av">P</span><span>Paciente</span><small>Exemplo ilustrativo</small></div>
-<div class="eh-b">Qual o valor do Botox?<time>10:12</time></div>
-<div class="eh-b">Vou pensar e depois te procuro.<time>16:48</time></div>
-<div class="eh-ok"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#f0be3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Procedimento agendado</div>
+<div class="eh-chat-top"><span class="eh-av">M</span><span>Mariana</span><small>Exemplo ilustrativo</small></div>
+<div class="eh-chat-body">
+<div class="eh-b eh-in eh-cold"><span>Qual o valor do Botox?</span><time>10:12</time></div>
+<div class="eh-b eh-out eh-cold"><span>Olá! Vou te passar as informações.</span><time>10:13 <svg viewBox="0 0 16 11" width="13" height="9" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.6.5L14 2"/></svg></time></div>
+<div class="eh-b eh-in eh-cold"><span>Vou pensar e depois te procuro.</span><time>10:20</time></div>
+<div class="eh-sep"><span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#f0be3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 dias depois</span></div>
+<div class="eh-b eh-out"><span>Oi, Mariana! Ficou alguma dúvida sobre o procedimento?</span><time>09:30 <svg viewBox="0 0 16 11" width="13" height="9" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.6.5L14 2"/></svg></time></div>
+<div class="eh-b eh-in"><span>Na verdade, queria entender melhor como funciona.</span><time>09:42</time></div>
+<div class="eh-b eh-out"><span>Posso te explicar e já verificar um horário para você.</span><time>09:43 <svg viewBox="0 0 16 11" width="13" height="9" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.6.5L14 2"/></svg></time></div>
+<div class="eh-b eh-in"><span>Pode sim.</span><time>09:45</time></div>
+<div class="eh-ok"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Procedimento agendado</div>
+</div>
 </div>
 <!-- BLOCO DE PREÇO -->
 <div class="eh-offer" id="bf-hero-price">
