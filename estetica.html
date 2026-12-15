@@ -286,17 +286,6 @@ a.wa-float svg{width:31px;height:31px}
 }
 @media (prefers-reduced-motion: reduce){a.wa-float{transition:none}a.wa-float::after{animation:none;display:none}}
 
-/* conversas ilustrativas (WhatsApp) */
-.ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.ex-card{border-radius:18px;overflow:hidden;background:#0b141a;border:1px solid #1d2a31;box-shadow:0 14px 40px rgba(13,13,13,.16)}
-.ex-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c33;color:#e9edef;font:600 14.5px/1.2 'Inter',system-ui,sans-serif}
-.ex-av{flex:none;width:30px;height:30px;border-radius:999px;background:#2a3942;color:#aebac1;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Inter',system-ui,sans-serif}
-.ex-hd small{display:block;margin-top:2px;font:500 11.5px/1 'Inter',system-ui,sans-serif;color:#8696a0}
-.ex-body{padding:20px 14px 22px}
-.ex-msg{max-width:92%;box-sizing:border-box;padding:9px 12px 7px;background:#202c33;color:#e9edef;border-radius:4px 14px 14px 14px;font:500 17px/1.4 'Inter',system-ui,sans-serif}
-.ex-msg time{display:block;text-align:right;margin-top:4px;font:500 11.5px/1 'Inter',system-ui,sans-serif;color:#8696a0}
-.ex-note{margin:0;font:500 14.5px/1.5 'Inter',system-ui,sans-serif;color:#5f5848}
-@media (max-width:960px){.ex-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* primeira dobra da /estetica */
 .eh{width:100%;max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;text-align:left}
 .eh-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
@@ -399,12 +388,44 @@ a.wa-float{transition:bottom .25s ease,transform .15s ease,box-shadow .15s ease,
 .dp-lb-in img{display:block;width:100%;height:auto;margin:0 auto;border-radius:10px}
 .dp-lb-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#ffffff;font:400 28px/1 'Inter',system-ui,sans-serif;cursor:pointer}
 .dp-lb-x:focus-visible{outline:3px solid #ffffff;outline-offset:2px}
-@media (max-width:560px){
-.ex-grid{grid-template-columns:1fr;gap:10px;background:#0b141a;border:1px solid #1d2a31;border-radius:18px;padding:16px 14px}
-.ex-card{background:none;border:0;box-shadow:none;border-radius:0}
-.ex-hd{display:none}
-.ex-body{padding:0}
-.ex-msg{max-width:86%;font-size:16px}
+/* conversa de WhatsApp (antes e depois do método) */
+.wc-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;width:100%}
+.wc-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.wc-tag{padding:8px 16px;border:1px solid #cdbf9f;border-radius:999px;font:700 13px/1 'Inter',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a5d0f}
+.wc-h2{margin:0;font:800 clamp(26px,3vw,38px)/1.1 'Sora',system-ui,sans-serif;letter-spacing:-.025em;color:#111118;text-wrap:balance}
+.wc-h2 span{color:#9a650c;background:linear-gradient(95deg,#8a5a08 0%,#b3801f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.wc-p{margin:0;max-width:520px;font:500 18px/1.5 'Inter',system-ui,sans-serif;color:#5f5848}
+.wc-wrap{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wc{width:100%;max-width:440px;margin:0 auto;overflow:hidden;border-radius:18px;background:#0b141a;box-shadow:0 18px 44px rgba(17,17,24,.2)}
+.wc-top{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#1f2c33;color:#e9edef;font:600 14px/1.1 'Inter',system-ui,sans-serif}
+.wc-av{flex:none;width:32px;height:32px;border-radius:999px;background:#2a3942;color:#aebac1;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Inter',system-ui,sans-serif}
+.wc-top small{display:block;margin-top:3px;font:500 11px/1 'Inter',system-ui,sans-serif;color:#8696a0}
+.wc-ill{margin-left:auto;padding:4px 9px;border-radius:999px;background:rgba(240,190,60,.14);color:#f0be3c;font:700 10.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.wc-body{display:flex;flex-direction:column;gap:5px;padding:12px 10px 14px}
+.wc-m{max-width:84%;box-sizing:border-box;padding:6px 9px 4px;border-radius:9px;color:#e9edef;font:500 13.5px/1.35 'Inter',system-ui,sans-serif}
+.wc-m time{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin-top:2px;font:500 10px/1 'Inter',system-ui,sans-serif;color:#8696a0}
+.wc-in{align-self:flex-start;background:#202c33;border-top-left-radius:2px}
+.wc-out{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
+.wc-out time{color:rgba(233,237,239,.65)}
+.wc-sep{display:flex;align-items:center;gap:8px;margin:9px 0 5px}
+.wc-sep::before,.wc-sep::after{content:"";flex:1;height:1px;background:rgba(240,190,60,.25)}
+.wc-sep span{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(240,190,60,.13);color:#d8c993;font:600 11.5px/1 'Inter',system-ui,sans-serif;white-space:nowrap}
+.wc-sep b{color:#f0be3c;font-weight:800}
+.wc-sep i{font-style:normal;color:rgba(240,190,60,.45)}
+.wc-res{align-self:center;display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:9px 14px;border-radius:10px;background:#f0be3c;color:#0d0d0d;font:800 13.5px/1.2 'Inter',system-ui,sans-serif;text-align:center}
+.wc-note{margin:0;text-align:center;font:500 13.5px/1.45 'Inter',system-ui,sans-serif;color:#5f5848}
+.wc-ready .wc-a{opacity:0;transform:translateY(8px)}
+.wc-ready.play .wc-a{animation:wcIn .45s ease-out both;animation-delay:var(--d,0s)}
+.wc-ready.play .wc-res{animation-name:wcPop}
+@keyframes wcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wcPop{0%{opacity:0;transform:translateY(8px) scale(.96)}60%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.wc-ready .wc-a,.wc-ready.play .wc-a{opacity:1;transform:none;animation:none}}
+@media (max-width:420px){.wc-m{font-size:13px;max-width:86%}.wc-sep span{font-size:11px;padding:5px 9px}}
+@media (min-width:900px){
+.wc-sec{grid-template-columns:minmax(0,1fr) 410px;column-gap:72px;row-gap:24px;align-items:center}
+.wc-head{grid-column:1;grid-row:1;align-self:end}
+.wc-cta{grid-column:1;grid-row:2;align-self:start}
+.wc-wrap{grid-column:2;grid-row:1 / span 2}
 }
 
 /* seções mais curtas (menos rolagem) */
@@ -641,25 +662,33 @@ src="https://www.facebook.com/tr?id=846085805228019&ev=PageView&noscript=1"/></n
 </div>
 </div>
 
-<!-- CONVERSAS ILUSTRATIVAS -->
+<!-- CONVERSA DE WHATSAPP: ANTES E DEPOIS DO MÉTODO -->
 <div id="conversas">
-<div style="max-width: 1120px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 34px">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<div style="align-self: flex-start; padding: 8px 16px; border: 1px solid #cdbf9f; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5d0f">Você reconhece?</div>
-<h2 style="font-size: clamp(28px, 3.5vw, 44px); line-height: 1.06; max-width: 960px">Mensagens que sua clínica <span style="background: linear-gradient(transparent 60%, #f4d77a 60%)">recebe todos os dias.</span></h2>
-<p style="font-size: 21px; color: #5f5848; max-width: 780px">Cada uma delas é uma oportunidade. O que sua equipe responde, e quando retoma a conversa, decide se ela avança até o agendamento ou fica esquecida no WhatsApp.</p>
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; box-sizing: border-box">
+<div class="wc-sec">
+<div class="wc-head">
+<div class="wc-tag">Na prática</div>
+<h2 class="wc-h2">Da conversa parada ao <span>procedimento agendado.</span></h2>
+<p class="wc-p">A paciente pediu o valor, disse que ia pensar e a conversa esfriou. Com o método, a clínica sabe quando retomar o contato e como conduzir a conversa até o agendamento.</p>
 </div>
-<div class="ex-grid">
-<div class="ex-card"><div class="ex-hd"><span class="ex-av">P</span><span>Paciente<small>WhatsApp da clínica</small></span></div><div class="ex-body"><div class="ex-msg">“Qual o valor do Botox?”<time>10:12</time></div></div></div>
-<div class="ex-card"><div class="ex-hd"><span class="ex-av">P</span><span>Paciente<small>WhatsApp da clínica</small></span></div><div class="ex-body"><div class="ex-msg">“Vou conversar com meu marido e te aviso.”<time>14:37</time></div></div></div>
-<div class="ex-card"><div class="ex-hd"><span class="ex-av">P</span><span>Paciente<small>WhatsApp da clínica</small></span></div><div class="ex-body"><div class="ex-msg">“Agora não consigo fazer.”<time>09:05</time></div></div></div>
-<div class="ex-card"><div class="ex-hd"><span class="ex-av">P</span><span>Paciente<small>WhatsApp da clínica</small></span></div><div class="ex-body"><div class="ex-msg">“Vou pensar e depois te procuro.”<time>16:48</time></div></div></div>
-<div class="ex-card"><div class="ex-hd"><span class="ex-av">P</span><span>Paciente<small>WhatsApp da clínica</small></span></div><div class="ex-body"><div class="ex-msg">“Tem alguma condição especial?”<time>11:20</time></div></div></div>
-<div class="ex-card"><div class="ex-hd"><span class="ex-av">P</span><span>Paciente<small>WhatsApp da clínica</small></span></div><div class="ex-body"><div class="ex-msg">“Gostei muito, mas preciso me organizar.”<time>19:02</time></div></div></div>
+<div class="wc-wrap">
+<div class="wc" id="wc" role="group" aria-label="Conversa ilustrativa de WhatsApp entre a clínica e uma paciente">
+<div class="wc-top"><span class="wc-av">M</span><span>Mariana<small>paciente</small></span><span class="wc-ill">Conversa ilustrativa</span></div>
+<div class="wc-body">
+<div class="wc-m wc-in wc-a" style="--d:0.0s">Olá! Gostaria de saber o valor do Botox.<time>10:12</time></div>
+<div class="wc-m wc-out wc-a" style="--d:0.7s">Olá, Mariana! Vou te enviar todas as informações.<time>10:13 <svg viewBox="0 0 16 11" width="14" height="10" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.6.5L14 2"/></svg></time></div>
+<div class="wc-m wc-in wc-a" style="--d:1.4s">Obrigada! Vou pensar e depois te aviso.<time>10:20</time></div>
+<div class="wc-sep wc-a" style="--d:2.3s"><span>2 dias depois <i>|</i> <b>Aplicação do método</b></span></div>
+<div class="wc-m wc-out wc-a" style="--d:3.0s">Mariana, fiquei pensando no que conversamos. Ficou alguma dúvida sobre o procedimento que eu possa esclarecer?<time>09:30 <svg viewBox="0 0 16 11" width="14" height="10" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.6.5L14 2"/></svg></time></div>
+<div class="wc-m wc-in wc-a" style="--d:3.9s">Na verdade, sim! Você teria disponibilidade para sexta-feira?<time>09:42</time></div>
+<div class="wc-m wc-out wc-a" style="--d:4.6s">Temos sim! Às 14h funciona para você?<time>09:43 <svg viewBox="0 0 16 11" width="14" height="10" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6.5-7.5M6.5 8.6l.6.5L14 2"/></svg></time></div>
+<div class="wc-m wc-in wc-a" style="--d:5.3s">Perfeito! Pode agendar.<time>09:45</time></div>
+<div class="wc-res wc-a" style="--d:6.1s"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg> Resultado: Procedimento agendado.</div>
 </div>
-<p class="ex-note">Conversas ilustrativas, criadas para exemplificar situações comuns. Não são depoimentos nem resultados de clientes.</p>
-<div class="cta-wrap">
-<a class="btn cta" href="#oferta">Quero aplicar o método na minha clínica <span aria-hidden="true">→</span></a>
+</div>
+<p class="wc-note">Conversa ilustrativa, criada para exemplificar o método. Não é depoimento nem resultado de cliente.</p>
+</div>
+<div class="wc-cta"><a class="btn cta" href="#oferta">Quero aplicar o método na minha clínica <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
 </div>
@@ -888,6 +917,14 @@ src="https://www.facebook.com/tr?id=846085805228019&ev=PageView&noscript=1"/></n
     var wa = document.getElementById('wa-float'), top = document.getElementById('bf-hero-price');
     if (!wa || !top || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (en) { wa.classList.toggle('wa-hide', en[0].isIntersecting); }).observe(top);
+  })();
+  // Conversa de WhatsApp: as mensagens aparecem em sequência quando o componente entra na tela (uma vez só)
+  (function () {
+    var wc = document.getElementById('wc'); if (!wc) return;
+    wc.classList.add('wc-ready');
+    if (!('IntersectionObserver' in window)) { wc.classList.add('play'); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { wc.classList.add('play'); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(wc);
   })();
   // Depoimentos: pontos do carrossel (celular) e ampliação dos prints
   (function () {
