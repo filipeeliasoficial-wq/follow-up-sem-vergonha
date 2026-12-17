@@ -40,26 +40,34 @@ section[id]{scroll-margin-top:12px}
 
 /* cabeçalho */
 .top{background:var(--cream)}
-.top-in{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:6px}
+.top-in{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:2px}
 .wm{display:flex;flex-direction:column;gap:3px;text-decoration:none;line-height:1}
 .wm-b{font:700 9.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--terra)}
-.wm-a{font:600 27px/1 var(--serif);letter-spacing:-.01em;color:var(--green)}
+.wm-a{font:600 25px/1 var(--serif);letter-spacing:-.01em;color:var(--green)}
 .wm-a i{font-style:normal;color:var(--terra)}
 .top-cta{display:none;font:600 14.5px/1 var(--sans);color:var(--green);text-decoration:none;padding:10px 16px;border:1px solid var(--green);border-radius:8px}
 .top-cta:hover{background:var(--green);color:var(--cream)}
 
 /* 01 · primeira dobra */
-.hero{padding:22px 0 40px}
-.h1{font:600 clamp(33px,9.4vw,42px)/1.05 var(--serif);letter-spacing:-.015em;color:var(--green);text-wrap:balance;margin-top:12px}
-.lead{margin-top:14px;font:500 17.5px/1.45 var(--sans);color:var(--ink);max-width:520px}
-.nots{margin-top:16px;display:grid;gap:7px}
-.nots li{display:flex;align-items:center;gap:9px;font:500 15.5px/1.35 var(--sans);color:var(--muted)}
+.hero{padding:8px 0 28px}
+.hero-grid{display:flex;flex-direction:column}
+.hero-copy{display:contents}
+.hero .eyebrow{order:1;margin-top:6px}
+.h1{order:2;font:600 clamp(31px,8.9vw,40px)/1.06 var(--serif);letter-spacing:-.015em;color:var(--green);text-wrap:balance;margin-top:8px}
+.hero-photo{order:3;position:relative;align-self:stretch;margin:10px -20px 0;height:clamp(120px,20svh,190px);overflow:hidden;background:#e8dfcd}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.lead{order:4;margin-top:10px;font:500 16px/1.38 var(--sans);color:var(--ink);max-width:520px}
+.nots{order:5;margin-top:10px;display:grid;gap:4px}
+.nots li{display:flex;align-items:center;gap:9px;font:500 15px/1.3 var(--sans);color:var(--muted)}
 .nots .ico{color:var(--terra);width:15px;height:15px}
-.only{margin-top:10px;font:italic 500 20px/1.25 var(--serif);color:var(--green)}
-.buy{margin-top:20px;max-width:520px}
-.buy-line{margin-top:12px;text-align:center;font:700 15.5px/1.35 var(--sans);color:var(--green)}
-.buy-sub{margin-top:2px;text-align:center;font:500 14.5px/1.4 var(--sans);color:var(--muted);text-wrap:balance}
-.hero-photo{display:none}
+.only{order:6;margin-top:7px;font:italic 500 18.5px/1.2 var(--serif);color:var(--green);text-wrap:balance}
+.buy{order:7;margin-top:10px;max-width:520px}
+.price{display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:8px}
+.price span{font:500 14px/1.2 var(--sans);letter-spacing:0;color:var(--ink)}
+.price strong{font:600 clamp(38px,11vw,44px)/1.04 var(--serif);letter-spacing:-.02em;color:var(--green)}
+.buy-sub{margin-top:7px;text-align:center;font:500 14px/1.35 var(--sans);color:var(--muted);text-wrap:balance}
+@media (max-width:370px){.btn{font-size:15px;padding:14px 10px}}
+@media (max-height:720px) and (max-width:899px){.hero-photo{height:104px}.hero{padding-bottom:20px}}
 
 /* 02 · dor */
 .b2{background:var(--beige);padding:52px 0 56px}
@@ -257,20 +265,25 @@ a.wa-float.wa-hide{opacity:0;visibility:hidden;pointer-events:none}
 /* telas de computador */
 @media (min-width:640px){.top-cta{display:inline-block}}
 @media (min-width:900px){
-.wrap{padding:0 32px}
+.wrap{padding:0 32px;max-width:1140px}
 .top-in{padding-top:22px;padding-bottom:8px}
-.hero{padding:34px 0 76px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:72px;align-items:center}
-.h1{font-size:clamp(44px,4.3vw,58px);margin-top:16px}
-.lead{font-size:20px;margin-top:20px}
-.nots{margin-top:22px;gap:9px}
+.hero{padding:26px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;align-items:stretch}
+.hero-copy{display:block;align-self:center}
+.hero .eyebrow{margin-top:0}
+.h1{font-size:clamp(42px,3.7vw,52px);margin-top:14px;max-width:15.5em}
+.hero-photo{margin:0;height:auto;min-height:560px;border-radius:14px}
+.hero-photo img{object-position:50% 50%}
+.lead{font-size:19px;margin-top:16px}
+.nots{margin-top:16px;gap:6px}
 .nots li{font-size:16.5px}
-.only{font-size:23px;margin-top:14px}
-.buy{margin-top:30px}
+.only{font-size:23px;margin-top:12px;max-width:21em}
+.buy{margin-top:24px}
+.price{align-items:flex-start;margin-bottom:12px}
+.price span{font-size:15.5px}
+.price strong{font-size:52px}
 .buy .btn{display:inline-flex;padding:0 40px;min-height:62px;font-size:18px}
-.buy-line,.buy-sub{text-align:left}
-.buy-line{margin-top:16px;font-size:16.5px}
-.hero-photo{display:block;height:540px;border-radius:14px;background:#e8dfcd url(/assets/foto-recepcao.bdf6cfc9.webp) center/cover no-repeat}
+.buy-sub{text-align:left;margin-top:10px;font-size:14.5px}
 .b2{padding:88px 0 92px}
 .contrast{grid-template-columns:minmax(0,1fr) 290px;gap:56px;margin-top:44px;align-items:start}
 .strip{height:510px;gap:10px}
@@ -342,16 +355,16 @@ src="https://www.facebook.com/tr?id=846085805228019&ev=PageView&noscript=1"/></n
 <ul class="nots">
 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem investir mais em tráfego.</li>
 <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem oferecer descontos.</li>
-<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem contratar mais pessoas para o comercial.</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem contratar mais pessoas.</li>
 </ul>
-<p class="only">Apenas aplicando um método de vendas.</p>
+<p class="only">Com um método de vendas que sua própria recepcionista pode aplicar.</p>
 <div class="buy" id="hero-buy">
+<p class="price"><span>Acesso completo por apenas</span><strong>R$ 97,90</strong></p>
 <a class="btn bf-btn" id="hero-cta" target="_blank" rel="noopener" href="https://pay.hotmart.com/B107556026R">Quero agendar mais procedimentos <span aria-hidden="true">→</span></a>
-<p class="buy-line">Acesso completo por menos de R$ 100.</p>
-<p class="buy-sub">R$ 97,90 ou 10x de R$ 9,79 sem juros · 7 dias de garantia</p>
+<p class="buy-sub">ou 10x de R$ 9,79 sem juros · 7 dias de garantia</p>
 </div>
 </div>
-<div class="hero-photo" role="img" aria-label="Recepção de uma clínica de estética com bancada de mármore e ripado de madeira"></div>
+<div class="hero-photo"><img src="/assets/foto-recepcao.bdf6cfc9.webp" width="218" height="610" alt="Recepção de uma clínica de estética sofisticada" fetchpriority="high" decoding="async"></div>
 </div>
 </section>
 
