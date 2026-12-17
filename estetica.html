@@ -54,8 +54,25 @@ section[id]{scroll-margin-top:12px}
 .hero-copy{display:contents}
 .hero .eyebrow{order:1;margin-top:6px}
 .h1{order:2;font:600 clamp(31px,8.9vw,40px)/1.06 var(--serif);letter-spacing:-.015em;color:var(--green);text-wrap:balance;margin-top:8px}
-.hero-photo{order:3;position:relative;align-self:stretch;margin:10px -20px 0;height:clamp(120px,20svh,190px);overflow:hidden;background:#e8dfcd}
-.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-photo{order:3;position:relative;align-self:stretch;margin:10px -20px 0;height:clamp(160px,25svh,210px);overflow:hidden;background:#e8dfcd;isolation:isolate}
+.hv-bg{position:absolute;left:-16px;top:-16px;width:calc(100% + 32px);height:calc(100% + 32px);object-fit:cover;object-position:50% 40%;filter:blur(3.5px) saturate(1.06)}
+.hero-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(250,244,232,.08),rgba(28,40,28,.16))}
+.hv-phone{position:absolute;z-index:2;left:50%;top:16px;font-size:11px;width:24em;padding:.5em;border-radius:3em;background:#151515;box-shadow:0 16px 30px rgba(25,30,20,.34),inset 0 0 0 1px rgba(255,255,255,.09);transform:translateX(-50%) rotate(-1.6deg);transform-origin:50% 0}
+.hv-scr{border-radius:2.55em;overflow:hidden;background:#fff}
+.hv-top{background:#075e54;color:#fff;padding:.6em 1.2em .75em}
+.hv-sb{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75em;font:600 .86em/1 var(--sans)}
+.hv-sb i{display:block;width:1.15em;height:.62em;border-radius:.18em;background:#fff;opacity:.92}
+.hv-t{display:block;font:700 1.4em/1 var(--sans)}
+.hv-row{display:grid;grid-template-columns:2.8em minmax(0,1fr) auto;column-gap:.85em;align-items:center;padding:.62em 1.2em;border-bottom:1px solid #eef0f1}
+.hv-av{display:flex;align-items:center;justify-content:center;width:2.8em;height:2.8em;border-radius:50%;color:#fff;font:600 1.2em/1 var(--sans)}
+.hv-n{display:block;font:600 1.15em/1.2 var(--sans);color:#111b21}
+.hv-m{display:flex;align-items:center;gap:.3em;margin-top:.22em;font:400 1em/1.25 var(--sans);color:#667781;white-space:nowrap}
+.hv-m span{overflow:hidden;text-overflow:ellipsis}
+.hv-m svg{flex:none;width:1.15em;height:.8em;fill:none;stroke:#8696a0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hv-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.4em;font:500 .85em/1 var(--sans);color:#667781}
+.hv-meta.un{color:#1da855}
+.hv-b{display:flex;align-items:center;justify-content:center;min-width:1.75em;height:1.75em;padding:0 .3em;border-radius:99px;background:#25d366;color:#fff;font:700 .95em/1 var(--sans)}
+.hv-cap{display:none}
 .lead{order:4;margin-top:10px;font:500 16px/1.38 var(--sans);color:var(--ink);max-width:520px}
 .nots{order:5;margin-top:10px;display:grid;gap:4px}
 .nots li{display:flex;align-items:center;gap:9px;font:500 15px/1.3 var(--sans);color:var(--muted)}
@@ -67,7 +84,7 @@ section[id]{scroll-margin-top:12px}
 .price strong{font:600 clamp(38px,11vw,44px)/1.04 var(--serif);letter-spacing:-.02em;color:var(--green)}
 .buy-sub{margin-top:7px;text-align:center;font:500 14px/1.35 var(--sans);color:var(--muted);text-wrap:balance}
 @media (max-width:370px){.btn{font-size:15px;padding:14px 10px}}
-@media (max-height:720px) and (max-width:899px){.hero-photo{height:104px}.hero{padding-bottom:20px}}
+@media (max-height:700px) and (max-width:899px){.hero-photo{display:none}}
 
 /* 02 · dor */
 .b2{background:var(--beige);padding:52px 0 56px}
@@ -273,7 +290,9 @@ a.wa-float.wa-hide{opacity:0;visibility:hidden;pointer-events:none}
 .hero .eyebrow{margin-top:0}
 .h1{font-size:clamp(42px,3.7vw,52px);margin-top:14px;max-width:15.5em}
 .hero-photo{margin:0;height:auto;min-height:560px;border-radius:14px}
-.hero-photo img{object-position:50% 50%}
+.hv-bg{object-position:50% 50%}
+.hv-phone{top:44px;font-size:clamp(11.5px,1.04vw,15px)}
+.hv-cap{display:block;position:absolute;z-index:2;left:16px;top:14px;font:500 11px/1 var(--sans);color:rgba(255,255,255,.95);text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .lead{font-size:19px;margin-top:16px}
 .nots{margin-top:16px;gap:6px}
 .nots li{font-size:16.5px}
@@ -364,7 +383,9 @@ src="https://www.facebook.com/tr?id=846085805228019&ev=PageView&noscript=1"/></n
 <p class="buy-sub">ou 10x de R$ 9,79 sem juros · 7 dias de garantia</p>
 </div>
 </div>
-<div class="hero-photo"><img src="/assets/foto-recepcao.bdf6cfc9.webp" width="218" height="610" alt="Recepção de uma clínica de estética sofisticada" fetchpriority="high" decoding="async"></div>
+<div class="hero-photo" role="img" aria-label="Celular com conversas de WhatsApp de pacientes que pediram orçamento e não tiveram retorno, diante de uma clínica de estética sofisticada"><img class="hv-bg" src="/assets/foto-sala.5dad9b56.webp" width="217" height="610" alt="" fetchpriority="high" decoding="async">
+<div class="hv-phone" aria-hidden="true"><div class="hv-scr"><div class="hv-top"><span class="hv-sb"><span>9:41</span><i></i></span><span class="hv-t">WhatsApp</span></div><div class="hv-row"><span class="hv-av" style="background:#c4a98a">M</span><div style="min-width:0"><span class="hv-n">Mariana</span><span class="hv-m"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1.2 1.2L14 2"/></svg><span>Orçamento: R$ 1.200</span></span></div><span class="hv-meta"><span>7 dias</span></span></div><div class="hv-row"><span class="hv-av" style="background:#8fae98">C</span><div style="min-width:0"><span class="hv-n">Camila</span><span class="hv-m"><span>Qual o valor do botox?</span></span></div><span class="hv-meta un"><span>5 dias</span><span class="hv-b">1</span></span></div><div class="hv-row"><span class="hv-av" style="background:#d69a82">J</span><div style="min-width:0"><span class="hv-n">Juliana</span><span class="hv-m"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1.2 1.2L14 2"/></svg><span>Orçamento: R$ 2.400</span></span></div><span class="hv-meta"><span>3 dias</span></span></div><div class="hv-row"><span class="hv-av" style="background:#9aa9bd">F</span><div style="min-width:0"><span class="hv-n">Fernanda</span><span class="hv-m"><span>Tem horário essa semana?</span></span></div><span class="hv-meta un"><span>2 dias</span><span class="hv-b">1</span></span></div><div class="hv-row"><span class="hv-av" style="background:#b9a2c2">B</span><div style="min-width:0"><span class="hv-n">Beatriz</span><span class="hv-m"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1.2 1.2L14 2"/></svg><span>Orçamento: R$ 950</span></span></div><span class="hv-meta"><span>9 dias</span></span></div><div class="hv-row"><span class="hv-av" style="background:#a8b79a">R</span><div style="min-width:0"><span class="hv-n">Renata</span><span class="hv-m"><span>Posso pagar em 3x?</span></span></div><span class="hv-meta un"><span>4 dias</span><span class="hv-b">1</span></span></div><div class="hv-row"><span class="hv-av" style="background:#cfa98f">L</span><div style="min-width:0"><span class="hv-n">Larissa</span><span class="hv-m"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1.2 1.2L14 2"/></svg><span>Orçamento: R$ 1.800</span></span></div><span class="hv-meta"><span>12 dias</span></span></div></div></div>
+<span class="hv-cap" aria-hidden="true">Exemplo ilustrativo</span></div>
 </div>
 </section>
 
